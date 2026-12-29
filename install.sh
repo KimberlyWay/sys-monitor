@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 # Конфигурация
-GITHUB_USER="zazdravie"
+GITHUB_USER="KimberlyWay"
 REPO_NAME="sys-monitor"
 SCRIPT_NAME="sys.sh"
 RAW_URL="https://raw.githubusercontent.com/${GITHUB_USER}/${REPO_NAME}/main/${SCRIPT_NAME}"

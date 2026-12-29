@@ -1,53 +1,45 @@
-# 🚀 System Monitor (s)
+<p><picture>
+  <source media="(max-width: 600px)" srcset="docs/banner-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.svg">
+  <img src="docs/banner-light.svg" width="100%" alt="System Monitor: сводка о сервере">
+</picture></p>
 
-> Минималистичный и мощный мониторинг ресурсов для Linux/WSL.
+Вводите на сервере `s` и сразу видите, как у него дела. Это один файл на Bash, без Python и Node.js.
 
-<details>
-  <summary>📸 Посмотреть скриншот интерфейса</summary>
-  <br>
-  <img src="https://github.com/zazdravie/sys-monitor/blob/main/screenshot.png?raw=true" alt="System Monitor Screenshot" width="800">
-</details
+<p><img src="docs/terminal.svg" width="100%" alt="Сводка в терминале: система, память, диск, Docker, сеть, службы, tmux и обновления"></p>
 
-## 🔥 Ключевые особенности
+<sub>Значения на картинке выдуманные.</sub>
 
-* **🐳 Docker Ready:** Мгновенное отображение количества активных (`act.`) контейнеров.
-* **🛡 Service Watchdog:** Визуальный статус служб (**UFW**, **Caddy**, **SSH**) с цветовой индикацией.
-* **📦 Update Notifier:** Информирует о наличии доступных пакетов для обновления системы.
-* **⚡ Мгновенный доступ:** После установки вызывается одной буквой — `s`.
-* **🏠 SSH Autostart:** Автоматический вывод сводки при входе на сервер.
-* **🛠 Zero Dependencies:** Чистый Bash, не требует Python, Node.js или Go.
-
-## 📥 Быстрая установка
-
-Установите и настройте всё одной командой:
+## Установка
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/KimberlyWay/sys-monitor/main/install.sh | bash
-
+curl -fsSL https://raw.githubusercontent.com/KimberlyWay/sys-monitor/main/install.sh | bash
 ```
 
-## ⌨️ Команды управления
+Скрипт кладёт себя в `/usr/local/bin/s`, для этого спросит `sudo`.
 
-| Команда | Описание |
-| --- | --- |
-| `s` | Показать текущую сводку (CPU, RAM, Docker, Network). |
-| `s --autostart` | Включить автоматический запуск монитора при входе по SSH. |
-| `s --autostart-remove` | Отключить автозапуск. |
-| `s --uninstall` | Полностью удалить скрипт из системы. |
+## Команды
 
-## 📊 Что отображается в сводке?
+| Команда | Что делает |
+|---|---|
+| `s` | Показать сводку |
+| `s --autostart` | Показывать её при каждом входе по SSH |
+| `s --autostart-remove` | Больше не показывать при входе |
+| `s --uninstall` | Удалить программу |
 
-* **System & Location:** Имя хоста, ОС, аптайм, локальный IP и даже геолокация сервера.
-* **Resources:** Load Average, детальный расход RAM и загрузка CPU.
-* **Storage:** Наглядные прогресс-бары заполненности дисков.
-* **Activity:** Активность сети (Download/Upload) и статус Docker.
-* **Sessions:** Проверка наличия активных сессий **Tmux**.
+## Что в сводке
 
-## 🛠 Требования
+| Строка | Что показывает |
+|---|---|
+| **Система** | Пользователь, версия ОС, IP, страна, время работы, нагрузка |
+| **Memory, Disk space** | Занято и свободно, с полосками |
+| **Activity** | Сколько контейнеров Docker запущено, скорость сети за секунду |
+| **Services** | Работают ли UFW, Caddy и SSH. Caddy находит и в Docker |
+| **Tmux sessions** | Сколько сессий открыто |
+| **Updates** | Сколько пакетов ждут обновления |
 
-* **ОС:** Linux или WSL2 (Ubuntu, Debian, CentOS и др.).
-* **Инструменты:** `bash`, `awk`, `docker`, `curl`.
+## Что нужно
 
-
-
-
+- Linux или WSL. Лучше всего Ubuntu и Debian: обновления считаются через `apt`, в других системах там будет 0.
+- `curl`. Docker и tmux не обязательны: без них в этих строках будет 0 и «no sessions».
+- Страна определяется по IP через ipinfo.io, а если её нет в коротком списке, через ip-api.com. Поэтому при запуске сервер обращается к этим сайтам.
